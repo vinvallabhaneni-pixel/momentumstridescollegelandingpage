@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Momentum Strides — Leadership for the Next Generation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0b;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --accent: #c8622a;
+    --accent-light: #e8895a;
+    --accent-muted: #f2d9c9;
+    --gold: #b89a5a;
+    --mid: #7a7567;
+    --border: rgba(15,14,11,0.12);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 5vw;
+    background: rgba(250,248,244,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 1.2rem;
+    letter-spacing: -0.02em; color: var(--ink);
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+  nav a.cta-nav {
+    font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); text-decoration: none;
+    border: 1.5px solid var(--accent);
+    padding: 0.55rem 1.2rem; border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+  }
+  nav a.cta-nav:hover { background: var(--accent); color: #fff; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      radial-gradient(circle at 72% 18%, rgba(200,98,42,0.08) 0%, transparent 55%),
+      radial-gradient(circle at 15% 80%, rgba(184,154,90,0.07) 0%, transparent 50%);
+  }
+  .hero-bg-pattern::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(15,14,11,0.03) 80px),
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(15,14,11,0.03) 80px);
+  }
+  .hero-text {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5vw 4vw 5vw 8vw;
+  }
+  .eyebrow {
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .eyebrow::before {
+    content: ''; display: block; width: 32px; height: 1.5px;
+    background: var(--accent); flex-shrink: 0;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(2.8rem, 5vw, 4.4rem);
+    line-height: 1.05; letter-spacing: -0.03em;
+    color: var(--ink); margin-bottom: 1.8rem;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+
+  .hero-body {
+    font-size: clamp(1rem, 1.4vw, 1.1rem);
+    font-weight: 300; line-height: 1.75;
+    color: var(--mid); max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta-group {
+    display: flex; flex-direction: column; gap: 0.9rem;
+    align-items: flex-start;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.65rem;
+    background: var(--accent); color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500;
+    letter-spacing: 0.04em; text-decoration: none;
+    padding: 1rem 2rem; border: none;
+    border-radius: 3px; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 24px rgba(200,98,42,0.28);
+  }
+  .btn-primary:hover { background: #a94f20; transform: translateY(-2px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: transparent; color: var(--ink);
+    font-size: 0.85rem; font-weight: 400;
+    letter-spacing: 0.02em; text-decoration: none;
+    border: none; cursor: pointer; padding: 0;
+    opacity: 0.65; transition: opacity 0.2s;
+  }
+  .btn-ghost:hover { opacity: 1; }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    padding: 4rem 6vw 4rem 2vw;
+  }
+  .card-stack { position: relative; width: 340px; height: 420px; }
+
+  .stat-card {
+    position: absolute; background: var(--cream);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 1.6rem 1.8rem;
+    box-shadow: 0 8px 40px rgba(15,14,11,0.08);
+  }
+  .stat-card.main {
+    width: 280px; left: 30px; top: 30px;
+    background: var(--ink); color: var(--cream); z-index: 3;
+    animation: floatA 5s ease-in-out infinite;
+  }
+  @keyframes floatA {
+    0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+    50% { transform: translateY(-8px) rotate(-1.5deg); }
+  }
+  .stat-card.accent-card {
+    width: 200px; right: 0; bottom: 60px;
+    background: var(--accent); color: #fff; z-index: 4;
+    animation: floatB 5.5s ease-in-out infinite 0.8s;
+  }
+  @keyframes floatB {
+    0%, 100% { transform: translateY(0px) rotate(2deg); }
+    50% { transform: translateY(-6px) rotate(2deg); }
+  }
+  .stat-card.ghost-card {
+    width: 240px; right: 10px; top: 10px;
+    background: var(--accent-muted); z-index: 2; opacity: 0.5;
+    animation: floatC 6s ease-in-out infinite 0.4s;
+  }
+  @keyframes floatC {
+    0%, 100% { transform: translateY(0px) rotate(3deg); }
+    50% { transform: translateY(-5px) rotate(3deg); }
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem; font-weight: 900;
+    line-height: 1; margin-bottom: 0.3rem;
+  }
+  .stat-num.gold { color: var(--gold); }
+  .stat-card.accent-card .stat-num { color: #fff; font-size: 2rem; }
+  .stat-label { font-size: 0.8rem; font-weight: 300; opacity: 0.75; line-height: 1.4; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(15,14,11,0.55);
+    backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center;
+    padding: 1.5rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--warm-white);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 3rem; max-width: 480px; width: 100%;
+    position: relative; animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-close {
+    position: absolute; top: 1.2rem; right: 1.4rem;
+    font-size: 1.3rem; line-height: 1;
+    background: none; border: none; cursor: pointer;
+    color: var(--mid); transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--ink); }
+  .modal-tag {
+    font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 0.75rem;
+  }
+  .modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 1.6rem;
+    line-height: 1.2; margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+  .modal p {
+    font-size: 0.9rem; line-height: 1.65;
+    color: var(--mid); margin-bottom: 1.6rem;
+  }
+  .modal-form { display: flex; flex-direction: column; gap: 0.85rem; }
+  .modal-form input {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    background: var(--cream); border: 1.5px solid var(--border);
+    border-radius: 3px; padding: 0.85rem 1rem;
+    color: var(--ink); transition: border-color 0.2s; outline: none;
+  }
+  .modal-form input:focus { border-color: var(--accent); }
+  .modal-form input::placeholder { color: var(--mid); opacity: 0.7; }
+  .modal-form .btn-primary { width: 100%; justify-content: center; }
+  .modal-note { font-size: 0.73rem; color: var(--mid); margin-top: 0.6rem; text-align: center; opacity: 0.7; }
+
+  /* SHARED */
+  .section { padding: 7rem 8vw; }
+  .section-tag {
+    font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-tag::before {
+    content: ''; display: block; width: 24px; height: 1.5px;
+    background: var(--accent); flex-shrink: 0;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.1; letter-spacing: -0.025em;
+    margin-bottom: 1.5rem;
+  }
+  h2 em { font-style: italic; color: var(--accent); }
+  .section-body {
+    font-size: 1.05rem; line-height: 1.8;
+    color: var(--mid); max-width: 560px; font-weight: 300;
+  }
+
+  /* PROBLEM SECTION */
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .problem-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 1.4rem; }
+  .problem-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.4rem 1.6rem; background: var(--cream);
+    border: 1px solid var(--border); border-radius: 4px;
+  }
+  .problem-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .problem-item h4 { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.3rem; }
+  .problem-item p { font-size: 0.82rem; line-height: 1.6; color: var(--mid); font-weight: 300; }
+
+  /* FOUNDING INTENT BLOCK (replaces quote/testimonial) */
+  .intent-block {
+    background: var(--ink); color: var(--cream);
+    border-radius: 6px; padding: 3rem;
+    position: relative; overflow: hidden;
+  }
+  .intent-block::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(200,98,42,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .intent-block .intent-label {
+    font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent-light); font-weight: 500; margin-bottom: 1.2rem;
+    position: relative; z-index: 1;
+  }
+  .intent-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 700;
+    line-height: 1.45; margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .intent-block h3 em { font-style: italic; color: var(--accent-light); }
+  .intent-block p {
+    font-size: 0.85rem; line-height: 1.75;
+    color: rgba(245,240,232,0.65);
+    position: relative; z-index: 1; font-weight: 300;
+  }
+
+  /* OFFER SECTION */
+  .offer-section { background: var(--cream); }
+  .offer-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; border: 1.5px solid var(--border);
+    border-radius: 6px; overflow: hidden;
+    margin-top: 3.5rem; background: var(--border);
+  }
+  .offer-card {
+    background: var(--warm-white);
+    padding: 2.2rem 2rem; transition: background 0.2s;
+  }
+  .offer-card:hover { background: var(--accent-muted); }
+  .offer-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900;
+    color: var(--accent); opacity: 0.25;
+    line-height: 1; margin-bottom: 0.75rem;
+  }
+  .offer-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    line-height: 1.25; margin-bottom: 0.65rem;
+  }
+  .offer-card p { font-size: 0.85rem; line-height: 1.65; color: var(--mid); font-weight: 300; }
+
+  /* LEAD MAGNET */
+  .magnet-section {
+    background: var(--ink); color: var(--cream);
+    position: relative; overflow: hidden;
+  }
+  .magnet-section::before {
+    content: ''; position: absolute;
+    top: -40%; right: -10%;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,98,42,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .magnet-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .magnet-tag {
+    font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent-light); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .magnet-tag::before {
+    content: ''; display: block; width: 24px; height: 1.5px;
+    background: var(--accent-light); flex-shrink: 0;
+  }
+  .magnet-section h2 { color: var(--cream); }
+  .magnet-section h2 em { color: var(--accent-light); }
+  .magnet-section .section-body { color: rgba(245,240,232,0.65); max-width: 100%; }
+  .magnet-checklist { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.85rem; }
+  .magnet-check {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    font-size: 0.88rem; line-height: 1.5; font-weight: 300;
+    color: rgba(245,240,232,0.8);
+  }
+  .magnet-check::before {
+    content: '✓'; color: var(--accent-light);
+    font-weight: 500; flex-shrink: 0; margin-top: 0.05rem;
+  }
+  .magnet-cta-card {
+    background: var(--cream); color: var(--ink);
+    border-radius: 6px; padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .magnet-cta-card .card-tag {
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 0.6rem;
+  }
+  .magnet-cta-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 700;
+    line-height: 1.25; margin-bottom: 0.6rem;
+  }
+  .magnet-cta-card p {
+    font-size: 0.84rem; line-height: 1.6;
+    color: var(--mid); margin-bottom: 1.5rem; font-weight: 300;
+  }
+  .magnet-form { display: flex; flex-direction: column; gap: 0.75rem; }
+  .magnet-form input {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+    background: var(--warm-white); border: 1.5px solid var(--border);
+    border-radius: 3px; padding: 0.8rem 1rem;
+    color: var(--ink); outline: none; transition: border-color 0.2s;
+  }
+  .magnet-form input:focus { border-color: var(--accent); }
+  .magnet-form input::placeholder { color: var(--mid); opacity: 0.65; }
+  .magnet-form .btn-primary { width: 100%; justify-content: center; }
+  .form-note { font-size: 0.72rem; color: var(--mid); text-align: center; opacity: 0.7; margin-top: 0.4rem; }
+
+  /* STEPS */
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 3.5rem;
+    border: 1.5px solid var(--border); border-radius: 6px; overflow: hidden;
+  }
+  .step {
+    padding: 2.2rem 1.8rem;
+    border-right: 1.5px solid var(--border);
+    position: relative;
+  }
+  .step:last-child { border-right: none; }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: var(--accent); opacity: 0.15;
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .step h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem;
+  }
+  .step p { font-size: 0.83rem; line-height: 1.65; color: var(--mid); font-weight: 300; }
+
+  /* SUCCESS STATE */
+  .success-msg { text-align: center; display: none; }
+  .success-msg h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; margin-bottom: 0.6rem;
+  }
+  .success-msg p { font-size: 0.88rem; color: var(--mid); font-weight: 300; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: var(--cream);
+    padding: 3rem 8vw;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 2rem; flex-wrap: wrap;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 1.1rem; color: var(--cream);
+  }
+  .footer-logo span { color: var(--accent-light); }
+  footer p { font-size: 0.78rem; color: rgba(245,240,232,0.4); font-weight: 300; }
+  footer nav a {
+    font-size: 0.78rem; color: rgba(245,240,232,0.5);
+    text-decoration: none; margin-left: 1.5rem; transition: color 0.2s;
+  }
+  footer nav a:hover { color: var(--accent-light); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-text > * { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+  .hero-text .eyebrow     { animation-delay: 0.1s; }
+  .hero-text h1           { animation-delay: 0.25s; }
+  .hero-text .hero-body   { animation-delay: 0.4s; }
+  .hero-text .hero-cta-group { animation-delay: 0.55s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .hero-text { padding: 5rem 6vw 4rem; }
+    .problem-grid, .magnet-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .offer-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .step { border-right: none; border-bottom: 1.5px solid var(--border); }
+    .step:last-child { border-bottom: none; }
+  }
+  @media (max-width: 580px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 2.4rem; }
+    .section { padding: 5rem 6vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+    <div class="modal-tag">Free Resource</div>
+    <h2>Your Corporate Starter Playbook</h2>
+    <p>A practical guide built for Indian college students entering the workforce. Email, meetings, office dynamics, first-year growth -- all covered.</p>
+    <div id="modal-form-wrap">
+      <div class="modal-form">
+        <input type="text" placeholder="Your full name" />
+        <input type="email" placeholder="College email address" />
+        <button class="btn-primary" onclick="submitForm('modal-form-wrap','modal-success')">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Download Free Guide
+        </button>
+        <p class="modal-note">No spam. Unsubscribe any time.</p>
+      </div>
+    </div>
+    <div class="success-msg" id="modal-success">
+      <h3>Check your inbox!</h3>
+      <p>Your guide is on its way. Welcome to the Momentum Strides community.</p>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">Momentum<span>Strides</span></a>
+  <a class="cta-nav" href="#lead-magnet">Get Free Guide</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-text">
+    <p class="eyebrow">Leadership Consulting for Students</p>
+    <h1>The corporate world rewards <em>leaders</em>, not just graduates.</h1>
+    <p class="hero-body">Momentum Strides helps final-year students across India build the leadership instincts, communication skills, and professional confidence that classrooms never covered.</p>
+    <div class="hero-cta-group">
+      <button class="btn-primary" onclick="openModal()">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        Download Free Starter Guide
+      </button>
+      <a class="btn-ghost" href="#problem">See how it works &#x2193;</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="card-stack">
+      <div class="stat-card ghost-card">
+        <div class="stat-num">72%</div>
+        <div class="stat-label">of managers say communication skills<br>are a top hiring signal</div>
+      </div>
+      <div class="stat-card main">
+        <div class="stat-num gold">Week 1</div>
+        <div class="stat-label" style="opacity:0.55;font-size:0.78rem;">Skills you can put to work<br>from your very first day</div>
+      </div>
+      <div class="stat-card accent-card">
+        <div class="stat-num">India</div>
+        <div class="stat-label" style="opacity:0.8;font-size:0.78rem;">Built for Indian<br>corporate contexts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section" id="problem">
+  <div class="problem-grid">
+    <div>
+      <p class="section-tag">The real challenge</p>
+      <h2>A degree opens the door.<br><em>Leadership</em> gets you the room.</h2>
+      <p class="section-body">India produces millions of graduates every year. The students who move fast in their early careers show up with something beyond their coursework. They show up with intention and the skills to back it up.</p>
+      <div class="problem-list">
+        <div class="problem-item">
+          <span class="problem-icon">&#x1F4E7;</span>
+          <div>
+            <h4>Professional communication</h4>
+            <p>Writing a crisp email, speaking up in meetings, giving and receiving feedback without flinching.</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <span class="problem-icon">&#x1F9E0;</span>
+          <div>
+            <h4>Decision-making under pressure</h4>
+            <p>Knowing when to act, when to ask, and how to stay composed when a manager is watching.</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <span class="problem-icon">&#x1F91D;</span>
+          <div>
+            <h4>Navigating office dynamics</h4>
+            <p>Building real relationships across teams and understanding how influence works inside an organisation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Founding intent block — replaces testimonial -->
+    <div class="intent-block">
+      <div class="intent-label">Why we built this</div>
+      <h3>The gap between campus and corporate is <em>real</em>. We built Momentum Strides to close it.</h3>
+      <p>Most students enter their first corporate role knowing exactly what their degree taught them and very little about how offices actually work. We built Momentum Strides because that gap costs people years of momentum. Every programme we run is built around one question: will this work on Monday morning at the office?</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="section offer-section">
+  <p class="section-tag">What you learn</p>
+  <h2>Six skills that separate<br><em>first-years</em> from fast-movers</h2>
+  <p class="section-body">Every module is built for Indian corporate environments, with real examples from companies students actually join.</p>
+  <div class="offer-grid">
+    <div class="offer-card">
+      <div class="offer-num">01</div>
+      <h3>Executive Presence</h3>
+      <p>How to carry yourself in a room, speak with authority, and be remembered after a meeting ends.</p>
+    </div>
+    <div class="offer-card">
+      <div class="offer-num">02</div>
+      <h3>Strategic Communication</h3>
+      <p>Emails, presentations, and difficult conversations structured to land clearly with the people who matter.</p>
+    </div>
+    <div class="offer-card">
+      <div class="offer-num">03</div>
+      <h3>Stakeholder Management</h3>
+      <p>Reading the room and managing up, across, and down from day one on the job.</p>
+    </div>
+    <div class="offer-card">
+      <div class="offer-num">04</div>
+      <h3>Feedback and Growth Loops</h3>
+      <p>Turning every review, every mistake, and every win into a structured learning moment.</p>
+    </div>
+    <div class="offer-card">
+      <div class="offer-num">05</div>
+      <h3>Problem-Solving Frameworks</h3>
+      <p>The structured thinking tools consultants and analysts use, taught in plain language.</p>
+    </div>
+    <div class="offer-card">
+      <div class="offer-num">06</div>
+      <h3>Career Architecture</h3>
+      <p>Setting goals, building visibility, and making moves that compound over a five-year career.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD MAGNET -->
+<section class="section magnet-section" id="lead-magnet">
+  <div class="magnet-inner">
+    <div>
+      <p class="magnet-tag">Free download</p>
+      <h2>The 30-Day Corporate <em>Starter Playbook</em></h2>
+      <p class="section-body">A practical, no-fluff guide written for Indian students entering corporate roles. What to do before joining, what to watch out for, and how to stand out in your first month.</p>
+      <div class="magnet-checklist">
+        <div class="magnet-check">A 30-day action plan, broken into weekly priorities</div>
+        <div class="magnet-check">The 10 most common first-year mistakes and how to sidestep them</div>
+        <div class="magnet-check">Email templates for your first week of professional communication</div>
+        <div class="magnet-check">A self-assessment to identify your leadership starting point</div>
+        <div class="magnet-check">A reading list curated for the Indian corporate context</div>
+      </div>
+    </div>
+    <div class="magnet-cta-card">
+      <div class="card-tag">Free for students</div>
+      <h3>Get your free copy of the Playbook</h3>
+      <p>Delivered instantly to your inbox. Built for students at colleges across India.</p>
+      <div id="magnet-form-wrap">
+        <div class="magnet-form">
+          <input type="text" placeholder="Your full name" />
+          <input type="email" placeholder="Your email address" />
+          <button class="btn-primary" onclick="submitForm('magnet-form-wrap','magnet-success')">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Send Me the Playbook
+          </button>
+          <p class="form-note">Free. No spam. Unsubscribe any time.</p>
+        </div>
+      </div>
+      <div class="success-msg" id="magnet-success">
+        <h3>Check your inbox!</h3>
+        <p>Your playbook is on its way. Welcome to the Momentum Strides community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+  <p class="section-tag">The process</p>
+  <h2>Four steps to walking in<br><em>ready on day one</em></h2>
+  <p class="section-body">Momentum Strides is structured around practical milestones, each one preparing you for the next stage of your early career.</p>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>Baseline Assessment</h4>
+      <p>A 20-minute self-audit that maps your current strengths and the gaps most likely to hold you back in your first role.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>Personalised Roadmap</h4>
+      <p>Based on your industry target and timeline, we build a focused curriculum that fits around your final-year schedule.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>Live Practice Sessions</h4>
+      <p>Small-group workshops with real role plays, peer feedback, and scenarios drawn from actual corporate environments.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>First-90-Days Support</h4>
+      <p>Ongoing check-ins and resources after you join, so the learning continues when it matters most.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Momentum<span>Strides</span></div>
+    <p style="margin-top:0.4rem;">Leadership consulting for the next generation of Indian professionals.</p>
+  </div>
+  <p>&copy; 2025 Momentum Strides</p>
+  <nav>
+    <a href="#">Privacy</a>
+    <a href="#">Contact</a>
+    <a href="#lead-magnet">Free Guide</a>
+  </nav>
+</footer>
+
+<script>
+  function openModal() {
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+  }
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  function submitForm(formWrapId, successId) {
+    document.getElementById(formWrapId).style.display = 'none';
+    document.getElementById(successId).style.display = 'block';
+  }
+</script>
+</body>
+</html>
